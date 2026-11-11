@@ -1,0 +1,26 @@
+# Instruções do projeto
+
+## Estrutura e arquitetura
+
+- O projeto é uma aplicação web React baseada no Next.js App Router.
+- As rotas e os componentes da aplicação ficam no diretório `app/`.
+- `app/layout.js` define o layout raiz, o idioma do documento e os metadados globais.
+- `app/page.js` implementa a página inicial (`/`).
+- `app/globals.css` contém os estilos globais e deve continuar sendo importado pelo layout raiz.
+- Os componentes são Server Components por padrão. Use `"use client"` somente quando a funcionalidade exigir APIs ou estado do navegador.
+
+## Convenções de código
+
+- Use JavaScript, não TypeScript. Arquivos de aplicação devem usar `.js` ou `.jsx`; não reintroduza `tsconfig.json`, arquivos `.ts`/`.tsx` ou dependências de tipagem sem uma decisão explícita para mudar essa convenção.
+- Preserve o idioma `pt-BR` e a acessibilidade semântica ao alterar a interface.
+- Prefira mudanças pequenas e componentes simples, seguindo os padrões já existentes antes de adicionar abstrações ou dependências.
+- Não edite artefatos gerados, como `node_modules/` e `.next/`.
+
+## Dependências e comandos
+
+- Use npm e mantenha `package-lock.json` sincronizado com `package.json` quando as dependências forem alteradas.
+- Os comandos disponíveis são:
+  - `npm run dev` para desenvolvimento;
+  - `npm run build` para validar a compilação e gerar a versão de produção;
+  - `npm start` para executar a versão de produção compilada.
+- Após mudanças no código, execute pelo menos `npm run build`, salvo quando a alteração for exclusivamente documental.
