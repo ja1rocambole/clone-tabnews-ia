@@ -1,0 +1,7 @@
+.agents/
+.next/
+build/
+node_modules/
+out/
+AGENTS.md
+CLAUDE.md

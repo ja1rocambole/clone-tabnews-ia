@@ -21,6 +21,9 @@
 - Use npm e mantenha `package-lock.json` sincronizado com `package.json` quando as dependências forem alteradas.
 - Os comandos disponíveis são:
   - `npm run dev` para desenvolvimento;
+  - `npm run lint` para analisar o código com ESLint;
+  - `npm run format` para formatar os arquivos com Prettier;
+  - `npm run format:check` para verificar a formatação com Prettier;
   - `npm run build` para validar a compilação e gerar a versão de produção;
   - `npm start` para executar a versão de produção compilada.
 - Após mudanças no código, execute pelo menos `npm run build`, salvo quando a alteração for exclusivamente documental.
