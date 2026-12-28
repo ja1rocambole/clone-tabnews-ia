@@ -8,7 +8,8 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prepare": "husky"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -21,6 +22,15 @@
   "devDependencies": {
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
     "prettier": "^3.10.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": "prettier --write"
   }
 }
