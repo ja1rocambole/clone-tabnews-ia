@@ -13,7 +13,7 @@ const lessons = [
 export default function Home() {
   return (
     <main>
-      <h1>Home quebrada de propósito</h1>
+      <h1>Algumas coisas que eu aprendi até meus 24 anos</h1>
       <ul>
         {lessons.map((lesson) => (
           <li key={lesson}>{lesson}</li>
