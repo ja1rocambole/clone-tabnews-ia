@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
@@ -17,10 +19,12 @@
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.30",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "husky": "^9.1.7",

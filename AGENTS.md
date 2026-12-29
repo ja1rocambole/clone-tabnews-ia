@@ -27,3 +27,7 @@
   - `npm run build` para validar a compilação e gerar a versão de produção;
   - `npm start` para executar a versão de produção compilada.
 - Após mudanças no código, execute pelo menos `npm run build`, salvo quando a alteração for exclusivamente documental.
+
+## Testes
+
+- Toda rota deve ter um teste E2E que faça requisições ao servidor em execução e valide o comportamento usando o banco de dados real, sem mocks da integração com o banco.
