@@ -1,9 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { query } = vi.hoisted(() => ({ query: vi.fn() }));
+const { query, poolOptions } = vi.hoisted(() => ({
+  query: vi.fn(),
+  poolOptions: [],
+}));
 
 vi.mock("pg", () => ({
-  Pool: vi.fn(function Pool() {
+  Pool: vi.fn(function Pool(options) {
+    poolOptions.push(options);
     return { query };
   }),
 }));
@@ -13,9 +17,12 @@ import { GET } from "../app/api/v1/status/route.js";
 describe("GET /api/v1/status", () => {
   beforeEach(() => {
     query.mockReset();
+    poolOptions.length = 0;
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
     vi.restoreAllMocks();
   });
 
@@ -60,5 +67,51 @@ describe("GET /api/v1/status", () => {
     expect(response.status).toBe(503);
     expect(body).toEqual({ error: "Banco de dados indisponível." });
     expect(console.error).toHaveBeenCalledOnce();
+  });
+
+  it("prefere DATABASE_URL e habilita SSL para URLs remotas", async () => {
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://user:password@database.example.com/app",
+    );
+    vi.stubEnv("PGHOST", "separate-host");
+    vi.resetModules();
+
+    await import("../app/api/v1/status/route.js");
+
+    expect(poolOptions).toEqual([
+      {
+        connectionString: "postgresql://user:password@database.example.com/app",
+        ssl: true,
+      },
+    ]);
+  });
+
+  it("usa as configurações PG* quando DATABASE_URL não existe", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    vi.stubEnv("PGHOST", "database.example.com");
+    vi.stubEnv("PGUSER", "user");
+    vi.resetModules();
+
+    await import("../app/api/v1/status/route.js");
+
+    expect(poolOptions).toEqual([{}]);
+  });
+
+  it("não força SSL para conexões locais", async () => {
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://tabnews:tabnews_local_dev@127.0.0.1:5432/clone_tabnews",
+    );
+    vi.resetModules();
+
+    await import("../app/api/v1/status/route.js");
+
+    expect(poolOptions).toEqual([
+      {
+        connectionString:
+          "postgresql://tabnews:tabnews_local_dev@127.0.0.1:5432/clone_tabnews",
+      },
+    ]);
   });
 });

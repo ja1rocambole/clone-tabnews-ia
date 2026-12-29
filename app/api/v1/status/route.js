@@ -1,6 +1,18 @@
 import { Pool } from "pg";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const databaseUrl = process.env.DATABASE_URL;
+const parsedDatabaseUrl = databaseUrl ? new URL(databaseUrl) : undefined;
+const isLocalDatabase = ["localhost", "127.0.0.1", "[::1]"].includes(
+  parsedDatabaseUrl?.hostname,
+);
+const pool = new Pool({
+  ...(databaseUrl ? { connectionString: databaseUrl } : {}),
+  ...(parsedDatabaseUrl &&
+  !isLocalDatabase &&
+  !parsedDatabaseUrl.searchParams.has("sslmode")
+    ? { ssl: true }
+    : {}),
+});
 
 export const dynamic = "force-dynamic";
 
