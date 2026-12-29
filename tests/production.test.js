@@ -137,7 +137,12 @@ describe("servidor de produção", () => {
     const response = await fetch(`${serverUrl}/api/v1/status`, {
       signal: AbortSignal.timeout(5000),
     });
+    const body = await response.json();
 
-    await response.json();
+    expect(response.status).toBe(200);
+    expect(Date.parse(body.updated_at)).not.toBeNaN();
+    expect(body.dependencies.database.version).toContain("PostgreSQL 19.0");
+    expect(body.dependencies.database.max_connections).toBeGreaterThan(0);
+    expect(body.dependencies.database.opened_connections).toBeGreaterThan(0);
   });
 });
