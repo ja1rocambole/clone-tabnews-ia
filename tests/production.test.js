@@ -64,7 +64,15 @@ beforeAll(async () => {
   server = spawn(
     "next",
     ["start", "--hostname", "127.0.0.1", "--port", String(port)],
-    { stdio: ["ignore", "pipe", "pipe"] },
+    {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: {
+        ...process.env,
+        DATABASE_URL:
+          process.env.DATABASE_URL ??
+          "postgresql://tabnews:tabnews_local_dev@127.0.0.1:5432/clone_tabnews",
+      },
+    },
   );
 
   server.on("error", (error) => {
@@ -123,5 +131,18 @@ describe("servidor de produção", () => {
     });
 
     expect(response.status).toBe(404);
+  });
+
+  it("consulta o status usando o servidor e o banco de dados", async () => {
+    const response = await fetch(`${serverUrl}/api/v1/status`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(Date.parse(body.updated_at)).not.toBeNaN();
+    expect(body.dependencies.database.version).toContain("PostgreSQL 19.0");
+    expect(body.dependencies.database.max_connections).toBeGreaterThan(0);
+    expect(body.dependencies.database.opened_connections).toBeGreaterThan(0);
   });
 });
