@@ -16,6 +16,11 @@
 - Prefira mudanças pequenas e componentes simples, seguindo os padrões já existentes antes de adicionar abstrações ou dependências.
 - Não edite artefatos gerados, como `node_modules/` e `.next/`.
 
+## Fluxo de trabalho GitHub
+
+- Siga o GitHub Flow: antes de iniciar uma alteração, atualize a referência da `main` remota e crie a branch de trabalho a partir dela.
+- Depois que a pull request for mesclada, apague a branch de trabalho tanto localmente quanto no remoto.
+
 ## Dependências e comandos
 
 - Use npm e mantenha `package-lock.json` sincronizado com `package.json` quando as dependências forem alteradas.
